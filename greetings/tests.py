@@ -1,6 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
+from .models import UserName
+
 
 class HomeViewTests(TestCase):
     def test_home_displays_name_form(self):
@@ -21,3 +23,10 @@ class HomeViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Пожалуйста, введите имя.")
+
+
+class UserNameModelTests(TestCase):
+    def test_name_is_stored(self):
+        user_name = UserName.objects.create(name="Анна")
+
+        self.assertEqual(UserName.objects.get(pk=user_name.pk).name, "Анна")
