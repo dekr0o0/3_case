@@ -1,21 +1,18 @@
 from django.shortcuts import render
 
-from .models import UserName
+from .forms import UserNameForm
 
 
 def home(request):
-    name = ""
-    error = ""
+    form = UserNameForm(request.POST if request.method == "POST" else None)
+    name = None
 
-    if request.method == "POST":
-        name = request.POST.get("name", "").strip()
-        if not name:
-            error = "Пожалуйста, введите имя."
-        else:
-            UserName.objects.create(name=name)
+    if request.method == "POST" and form.is_valid():
+        name = form.save().name
+        form = UserNameForm()
 
     return render(
         request,
         "greetings/home.html",
-        {"name": name if not error else "", "error": error},
+        {"form": form, "name": name},
     )

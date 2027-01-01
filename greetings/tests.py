@@ -35,6 +35,13 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "Пожалуйста, введите имя.")
         self.assertFalse(UserName.objects.exists())
 
+    def test_name_longer_than_model_limit_is_rejected(self):
+        response = self.client.post(reverse("home"), {"name": "А" * 256})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "не более 255 символов")
+        self.assertFalse(UserName.objects.exists())
+
     def test_post_without_csrf_token_is_rejected(self):
         csrf_client = Client(enforce_csrf_checks=True)
 

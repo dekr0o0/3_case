@@ -14,8 +14,11 @@
       <p class="intro">Введите своё имя, и мы вас поприветствуем.</p>
       <form method="post">
         {% csrf_token %}
-        <label for="name">Имя</label>
-        <input id="name" name="name" type="text" maxlength="255" placeholder="Например, Анна" required>
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {% for error in form.name.errors %}
+          <p class="message error" role="alert">{{ error }}</p>
+        {% endfor %}
         <button type="submit">Поздороваться</button>
       </form>
       {% if name %}
