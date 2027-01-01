@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .models import UserName
@@ -10,7 +10,9 @@ class HomeViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'name="name"')
-        self.assertContains(response, ">Submit</button>")
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, ">Поздороваться</button>")
+        self.assertContains(response, "/static/greetings/css/style.css")
 
     def test_submitting_name_displays_greeting(self):
         response = self.client.post(reverse("home"), {"name": "Анна"})
@@ -31,6 +33,14 @@ class HomeViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Пожалуйста, введите имя.")
+        self.assertFalse(UserName.objects.exists())
+
+    def test_post_without_csrf_token_is_rejected(self):
+        csrf_client = Client(enforce_csrf_checks=True)
+
+        response = csrf_client.post(reverse("home"), {"name": "Анна"})
+
+        self.assertEqual(response.status_code, 403)
         self.assertFalse(UserName.objects.exists())
 
 

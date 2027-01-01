@@ -4,21 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Приветствие</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'greetings/css/style.css' %}">
   </head>
   <body>
-    <main>
-      <h1>Введите своё имя</h1>
+    <main class="card">
+      <p class="eyebrow">РАДЫ ВАС ВИДЕТЬ</p>
+      <h1>Давайте познакомимся</h1>
+      <p class="intro">Введите своё имя, и мы вас поприветствуем.</p>
       <form method="post">
         {% csrf_token %}
         <label for="name">Имя</label>
-        <input id="name" name="name" type="text" required>
-        <button type="submit">Submit</button>
+        <input id="name" name="name" type="text" maxlength="255" placeholder="Например, Анна" required>
+        <button type="submit">Поздороваться</button>
       </form>
       {% if error %}
-        <p role="alert">{{ error }}</p>
+        <p class="message error" role="alert">{{ error }}</p>
       {% endif %}
       {% if name %}
-        <p>Привет, {{ name }}!</p>
+        <p class="message greeting" role="status">Привет, {{ name }}!</p>
       {% endif %}
     </main>
   </body>

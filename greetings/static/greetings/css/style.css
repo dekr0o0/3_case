@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1d2940;
+  background: #f1f5ff;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 15% 15%, #dfe8ff 0, transparent 42%),
+    radial-gradient(ellipse at 90% 85%, #d9f5ef 0, transparent 38%),
+    #f7f8fc;
+}
+
+.card {
+  width: min(100%, 460px);
+  padding: clamp(28px, 7vw, 48px);
+  border: 1px solid #e8ebf3;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(34 50 84 / 12%);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #526ee5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 6vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  margin: 12px 0 28px;
+  color: #69758b;
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid #d9deea;
+  border-radius: 10px;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input::placeholder {
+  color: #9aa3b4;
+}
+
+input:focus {
+  border-color: #526ee5;
+  box-shadow: 0 0 0 4px rgb(82 110 229 / 15%);
+}
+
+button {
+  min-height: 50px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #526ee5;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+  background: #4059c7;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid #9eacff;
+  outline-offset: 3px;
+}
+
+.message {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+.error {
+  background: #fff0f0;
+  color: #a12e38;
+}
+
+.greeting {
+  background: #eef8f3;
+  color: #216a4c;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
