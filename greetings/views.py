@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+from .models import UserName
+
 
 def home(request):
     name = ""
@@ -9,6 +11,8 @@ def home(request):
         name = request.POST.get("name", "").strip()
         if not name:
             error = "Пожалуйста, введите имя."
+        else:
+            UserName.objects.create(name=name)
 
     return render(
         request,

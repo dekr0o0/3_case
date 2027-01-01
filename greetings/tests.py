@@ -17,12 +17,14 @@ class HomeViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Привет, Анна!")
+        self.assertTrue(UserName.objects.filter(name="Анна").exists())
 
     def test_blank_name_displays_validation_message(self):
         response = self.client.post(reverse("home"), {"name": "  "})
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Пожалуйста, введите имя.")
+        self.assertFalse(UserName.objects.exists())
 
 
 class UserNameModelTests(TestCase):
