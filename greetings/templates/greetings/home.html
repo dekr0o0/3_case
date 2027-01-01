@@ -18,9 +18,6 @@
         <input id="name" name="name" type="text" maxlength="255" placeholder="Например, Анна" required>
         <button type="submit">Поздороваться</button>
       </form>
-      {% if error %}
-        <p class="message error" role="alert">{{ error }}</p>
-      {% endif %}
       {% if name %}
         <p class="message greeting" role="status">Привет, {{ name }}!</p>
       {% endif %}
