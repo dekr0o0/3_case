@@ -1,0 +1,23 @@
+from django.test import TestCase
+from django.urls import reverse
+
+
+class HomeViewTests(TestCase):
+    def test_home_displays_name_form(self):
+        response = self.client.get(reverse("home"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="name"')
+        self.assertContains(response, ">Submit</button>")
+
+    def test_submitting_name_displays_greeting(self):
+        response = self.client.post(reverse("home"), {"name": "Анна"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Привет, Анна!")
+
+    def test_blank_name_displays_validation_message(self):
+        response = self.client.post(reverse("home"), {"name": "  "})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Пожалуйста, введите имя.")

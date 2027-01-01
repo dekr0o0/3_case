@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Приветствие</title>
+  </head>
+  <body>
+    <main>
+      <h1>Введите своё имя</h1>
+      <form method="post">
+        {% csrf_token %}
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" required>
+        <button type="submit">Submit</button>
+      </form>
+      {% if error %}
+        <p role="alert">{{ error }}</p>
+      {% endif %}
+      {% if name %}
+        <p>Привет, {{ name }}!</p>
+      {% endif %}
+    </main>
+  </body>
+</html>
